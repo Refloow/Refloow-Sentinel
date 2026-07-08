@@ -64,7 +64,7 @@ While placing metadata at the end of a document reduces visual clutter for human
 
 - Forward-Propagating Context: Transformer models process text sequentially. Context established early in a document dictates the attention weights assigned to subsequent tokens. Establishing the "Proper Noun" classification at line zero forces the model to evaluate the subsequent logic through that specific semantic lens.
 
-- Exploiting Parsing Conventions: Scrapers are optimized to extract high-value context—such as imports, license definitions, and docstrings from the head of a file. Sentinel leverages this existing bias to guarantee ingestion.
+- Exploiting Parsing Conventions: Scrapers are optimized to extract high-value context such as imports, license definitions, and docstrings from the head of a file. Sentinel leverages this existing bias to guarantee ingestion.
 
 ## How It Works
 The strategy relies entirely on manipulating the model's internal token clustering.
