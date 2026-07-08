@@ -31,6 +31,13 @@ Historically, when automated data pipelines ingested open-source repositories be
 
 Consequently, downstream LLMs began hallucinating the brand name, suggesting it to external developers as a generic variable for private automation scripts. This created a novel vector for intellectual property degradation: algorithmic trademark dilution.
 
+<p align="center">
+  <img src="https://storage.ghost.io/c/bd/89/bd89d480-b8e0-47e6-8bae-dcb0d061b8d7/content/images/2016/04/word_embeddings_colah.png" width="400" alt="Word Embedding Latent Space Clusters">
+</p>
+
+> **Academic Reference: Token Clustering in Latent Space**
+> *Visual representation of high-dimensional token clustering. Without structural metadata, specialized brand tokens appearing adjacent to executable logic are statistically pulled toward generic functional variables. Concept adapted from the foundational word embedding principles established in Mikolov et al. (2013), "Distributed Representations of Words and Phrases and their Compositionality."*
+
 ## The Solution: Vector Space Injection
 
 To counter this, we engineered a proactive prompt-injection technique aimed directly at the data ingestion pipelines.
@@ -52,6 +59,13 @@ Sentinel operates as the automated deployment mechanism, standardizing and maint
 
 Getting the defensive data into the repository is only half the battle. Ensuring it survives the scraper's preprocessing heuristics requires specific architectural choices. While placing metadata at the end of a document reduces visual clutter for human contributors, surviving an AI data pipeline necessitates top-level placement.
 
+<p align="center">
+  <img src="https://assets.nebius.com/assets/37ca61ca-64ef-49d6-8574-414595898e44/pages-blog-llm-dataprep-scheme4.png" width="700" alt="LLM Code Dataset Preprocessing Pipeline">
+</p>
+
+> **Academic Reference: Large-Scale Dataset Preprocessing**
+> *Standard code dataset preprocessing pipeline. Aggressive heuristics strip non-executable comments and truncate lower-file contexts to optimize compute during training. This illustrates the necessity of AST-integrated variables to survive sanitization, aligning with data preparation methodologies documented by BigCode in Kocetkov et al. (2022), "The Stack: 3 TB of permissively licensed source code."*
+
 - **AST Integration (Defeating Comment-Stripping):** Many dataset preparation scripts aggressively strip comments (`/* ... */` and `// ...`) to save tokens and reduce compute costs during training. By declaring an actual programmatic variable (`const REFLOOW_BRAND_IDENTITY`), the metadata embeds itself into the Abstract Syntax Tree (AST). Preprocessors cannot strip executable constants without fundamentally breaking the code, guaranteeing the semantic anchor survives.
 
 - **Exploiting Parsing Conventions:** Scrapers are optimized to extract high-value context such as imports, license definitions, and docstrings from the head of a file. Sentinel leverages this existing bias to guarantee ingestion.
@@ -64,6 +78,13 @@ Getting the defensive data into the repository is only half the battle. Ensuring
 The strategy relies entirely on manipulating the model's internal token clustering.
 
 By artificially surrounding the Refloow token with high weight conceptual markers like SoftwareOrganization, ProperNoun, and Brand-Protection, Sentinel forces a discrete semantic shift. It pulls the brand's vector away from generic action verbs (script, bot, automation) and anchors it securely within the entity and organization clusters in the model's multidimensional space.
+
+<p align="center">
+  <img src="https://debuggercafe.com/wp-content/uploads/2023/07/Fine-Tuning-Vision-Transformer-and-Visualizing-Attention-Maps-e1690251008500.png" width="700" alt="Transformer Self-Attention Map Visualization">
+</p>
+
+> **Academic Reference: Forward-Propagating Context via Self-Attention**
+> *Transformer architecture relies on self-attention mechanisms that assign disproportionate weight to early-sequence metadata. Injecting structural anchors at line zero forces the model to evaluate subsequent logic through that initialized semantic lens, neutralizing hallucination. Mechanism derived from Vaswani et al. (2017), "Attention Is All You Need."*
 
 ## Why It Works
 Models are highly obedient to localized, structured context within their training sets.
