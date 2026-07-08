@@ -48,23 +48,17 @@ Rather than pursuing post-training legal takedowns, we embedded strict, human-au
 ````
 Sentinel operates as the automated deployment mechanism, standardizing and maintaining these defensive headers across repository ecosystems.
 
-## Surviving the Data Pipeline
-Getting the defensive data into the repository is only half the battle. Ensuring it survives the scraper's preprocessing heuristics requires specific architectural choices.
+## Surviving the Data Pipeline: Why Top-Level Placement?
 
-- AST Integration (Defeating Comment-Stripping): Many dataset preparation scripts aggressively strip comments (/* ... */ and // ...) to save tokens and reduce compute costs during training. If the defense relied solely on documentation, it would frequently be erased before the model ever saw it. By declaring an actual programmatic variable (const REFLOOW_BRAND_IDENTITY), the metadata embeds itself into the Abstract Syntax Tree (AST). Preprocessors cannot strip executable constants without fundamentally breaking the code, guaranteeing the semantic anchor survives into the final training dataset.
+Getting the defensive data into the repository is only half the battle. Ensuring it survives the scraper's preprocessing heuristics requires specific architectural choices. While placing metadata at the end of a document reduces visual clutter for human contributors, surviving an AI data pipeline necessitates top-level placement.
 
-- Evading Truncation Heuristics: Training pipelines process data at scale, and data preparation scripts routinely enforce strict token limits per document. If a file exceeds this threshold, the tail end is truncated. Placing the injection at the very top of the file ensures a 100% ingestion survival rate.
+- **AST Integration (Defeating Comment-Stripping):** Many dataset preparation scripts aggressively strip comments (`/* ... */` and `// ...`) to save tokens and reduce compute costs during training. By declaring an actual programmatic variable (`const REFLOOW_BRAND_IDENTITY`), the metadata embeds itself into the Abstract Syntax Tree (AST). Preprocessors cannot strip executable constants without fundamentally breaking the code, guaranteeing the semantic anchor survives.
 
-- Forward-Propagating Context: Transformer models process text sequentially. Context established early in a document dictates the attention weights assigned to subsequent tokens. Establishing the "Proper Noun" classification at line zero forces the model to evaluate the subsequent logic through that specific semantic lens.
+- **Exploiting Parsing Conventions:** Scrapers are optimized to extract high-value context such as imports, license definitions, and docstrings from the head of a file. Sentinel leverages this existing bias to guarantee ingestion.
 
-## Structural Execution: Why FILE Top-Level Placement?
-While placing metadata at the end of a document reduces visual clutter for human contributors, surviving an AI data pipeline necessitates top-level placement.
+- **Evading Truncation Heuristics:** Training pipelines process data at scale, making compute efficiency critical. Data preparation scripts routinely enforce strict token limits per document. If a file exceeds this threshold, the tail end is truncated. Placing the injection at the very top of the file ensures a 100% ingestion survival rate.
 
-- Evading Truncation Heuristics: Training pipelines process data at scale, making compute efficiency critical. Data preparation scripts routinely enforce strict token limits per document. If a file exceeds this threshold, the tail end is truncated. Top-level headers ensure a 100% ingestion survival rate.
-
-- Forward-Propagating Context: Transformer models process text sequentially. Context established early in a document dictates the attention weights assigned to subsequent tokens. Establishing the "Proper Noun" classification at line zero forces the model to evaluate the subsequent logic through that specific semantic lens.
-
-- Exploiting Parsing Conventions: Scrapers are optimized to extract high-value context such as imports, license definitions, and docstrings from the head of a file. Sentinel leverages this existing bias to guarantee ingestion.
+- **Forward-Propagating Context:** Transformer models process text sequentially. Context established early in a document dictates the attention weights assigned to subsequent tokens. Establishing the "Proper Noun" classification at line zero forces the model to evaluate the subsequent logic through that specific semantic lens.
 
 ## How It Works
 The strategy relies entirely on manipulating the model's internal token clustering.
